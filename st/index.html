@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+
+
+    <title>Attendance Tracker</title>
+
+
+    <py-config>
+        packages = ["numpy", "matplotlib"]
+    </py-config>
+
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #eabce2, #f9e4b6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+
+    .container {
+        display: flex;
+        gap: 40px;
+    }
+
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        width: 260px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+
+    h2 {
+        text-align: center;
+        color: #b97958;
+        margin-bottom: 15px;
+    }
+
+
+    label {
+        font-size: 14px;
+        color: #555;
+    }
+
+
+    select, input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+    }
+
+
+    button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 12px;
+        margin-top: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+
+    button:hover {
+        transform: scale(1.03);
+    }
+
+
+    .submit {
+        background: #ffb3c6;
+        color: #333;
+    }
+
+
+    .graph {
+        background: #edebbb;
+        color: #333;
+    }
+
+
+    .reset {
+        background: #dee2e6;
+        color: #333;
+    }
+
+
+    #plot {
+        background: white;
+        padding: 15px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+</style>
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="card">
+        <h2>𝐀𝐓𝐓𝐄𝐍𝐃𝐀𝐍𝐂𝐄 𝐓𝐑𝐀𝐂𝐊𝐄𝐑</h2>
+
+
+        <label>Select Day</label>
+        <select id="day">
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+        </select>
+
+
+        <label>Absences</label>
+        <input type="number" id="absences" min="0">
+
+
+        <button id="submitBtn" class="submit" py-click="add_data">Submit</button>
+        <button class="graph" py-click="show_graph">Show Graph</button>
+        <button class="reset" py-click="reset_data">Reset</button>
+    </div>
+
+
+    <div id="plot"></div>
+
+
+</div>
+
+
+<py-script src="main.py"></py-script>
+
+
+</body>
+</html>
+
